@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plumberry Titaura · Twaka Co</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=League+Spartan:wght@500;600;700&family=Playfair+Display:ital,wght@1,700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --red:#A8202A; --plum:#4A1420; --cream:#FBF5EC; --sand:#F1E6D6; --mint:#CFE8DC; --chilli:#E2572B; --mustard:#E8B23A;
+ --ink:#1E1A1A; --mute:#6B6360; --line:#E6DDD2;
+ --serif:"League Spartan","Futura","Avenir Next",system-ui,sans-serif; --soft:"Playfair Display",Georgia,serif; --sans:Inter,-apple-system,system-ui,sans-serif; --hand:Caveat,"Bradley Hand",cursive;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#E9E0D4;font-family:var(--sans);color:var(--ink);line-height:1.5}
+.page{max-width:440px;margin:0 auto;background:var(--cream);min-height:100vh;position:relative;overflow-x:clip;padding-bottom:0}
+a{color:inherit}
+header a{text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+/* announcement + header */
+.ann{background:var(--plum);color:#F6DCDC;font-size:11.5px;text-align:center;padding:8px 12px;letter-spacing:.02em}
+.ann b{color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(251,245,236,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line)}
+.icon-btn{width:40px;height:40px;border:none;background:none;display:grid;place-items:center;border-radius:10px;position:relative}
+.icon-btn svg{width:22px;height:22px;stroke:var(--plum);fill:none;stroke-width:1.8}
+.logo{height:30px;display:block}
+.wordmark{font-family:var(--sans);font-weight:700;font-size:22px;color:var(--red);letter-spacing:-.01em;text-decoration:none}
+.badge[hidden]{display:none}
+.badge{position:absolute;top:4px;right:2px;background:var(--red);color:#fff;font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center;padding:0 4px}
+
+/* hero */
+.hero{position:relative;height:min(118vw,520px);overflow:hidden;background:var(--plum)}
+.hero video,.hero img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 82%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(74,20,32,0) 40%,rgba(74,20,32,.92) 100%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px 22px;color:#fff}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;font-size:40px;line-height:1.02;margin:8px 0 14px}
+.hero h1 em{color:#F6C7B0;font-style:normal}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:14px;padding:16px 20px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn-red{background:var(--red);color:#fff}
+.btn-cream{background:var(--cream);color:var(--plum)}
+.btn-ghost{background:none;border:1.5px solid var(--plum);color:var(--plum)}
+
+/* sections */
+section{padding:52px 20px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+h2{font-family:var(--serif);font-weight:700;letter-spacing:-.015em;color:var(--plum);font-size:31px;line-height:1.08;margin:8px 0 12px}
+.lead{color:var(--mute);font-size:15px;margin:0}
+
+/* buy box */
+.buy{padding-top:24px}
+.gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 4px;scrollbar-width:none}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{margin:0;flex:0 0 84%;aspect-ratio:4/5;border-radius:20px;overflow:hidden;scroll-snap-align:center;background:var(--sand);position:relative}
+.gallery img,.gallery video{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.9);color:var(--plum);font-size:11px;font-weight:700;padding:5px 10px;border-radius:99px}
+.title-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:20px}
+.title-row h2{margin:4px 0 0;font-size:32px}
+.price{font-size:22px;font-weight:700;color:var(--plum);white-space:nowrap}
+.price small{display:block;font-size:12px;font-weight:500;color:var(--mute);text-align:right}
+.taste{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--plum)}
+.chip.sour{background:#FFF4C2;border-color:#F3DC7A}.chip.sweet{background:#FBE0E4;border-color:#F2BCC6}.chip.spicy{background:#FCDCCF;border-color:#F4B39A}.chip.salty{background:#E5EFEA;border-color:#C2DCCF}
+.picker{margin:20px 0 14px;display:grid;gap:10px}
+.picker-label{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--mute)}
+.pack{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;text-align:left;width:100%;position:relative}
+.pack .radio{width:20px;height:20px;border-radius:99px;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.pack.on{border-color:var(--plum);background:#FFFCF7;box-shadow:0 0 0 3px rgba(74,20,32,.08)}
+.pack.on .radio{border-color:var(--plum)}
+.pack.on .radio::after{content:"";width:10px;height:10px;border-radius:99px;background:var(--plum)}
+.pack .name{font-weight:700;font-size:15px}
+.pack .sub{font-size:12.5px;color:var(--mute);min-height:0;padding:0}
+.pack .amt{margin-left:auto;text-align:right;font-weight:700}
+.pack .amt i{display:block;font-style:normal;font-weight:500;font-size:12px;color:var(--mute)}
+.pk{display:flex;flex-direction:column;align-items:flex-start}
+.save{margin-top:5px;font-size:11px;font-weight:700;color:#1E7A3C;background:#E3F4EA;padding:2px 8px;border-radius:6px}
+.save.big{font-size:12px;background:#1E8E3E;color:#fff}
+.was{display:block;font-size:12px;font-weight:500;color:var(--mute);text-decoration:line-through}
+.pack.best{background:#FFF8EE}
+.flag{position:absolute;top:-10px;right:14px;background:var(--chilli);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:99px}
+.ship-note{font-size:13px;color:var(--plum);background:var(--mint);border-radius:12px;padding:11px 14px;margin:0 0 14px;display:flex;gap:8px}
+.ship-note.warn{background:#FFF0D6}
+.usp{margin:4px 0 16px}
+.usp-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--mute);margin:0 0 10px}
+.usp-grid{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 0 -6px;padding:0 20px 4px 0;scrollbar-width:none}
+.usp-grid::-webkit-scrollbar{display:none}
+.usp-grid>div{flex:0 0 78px;scroll-snap-align:start;text-align:center;font-size:11.5px;font-weight:600;line-height:1.25;color:var(--plum)}
+.usp-ico{width:52px;height:52px;margin:0 auto 7px;border-radius:99px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.usp-ico svg{width:25px;height:25px;fill:none;stroke:var(--plum);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.veg{width:20px;height:20px;border:2px solid #1E8E3E;border-radius:3px;display:grid;place-items:center}
+.veg::after{content:"";width:9px;height:9px;border-radius:99px;background:#1E8E3E}
+.assure{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.assure a{display:block;color:inherit}
+.assure div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--mute)}
+.assure b{display:block;color:var(--ink);font-size:13px}
+
+
+/* ingredient slides */
+.inside-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.count{font-size:12px;font-weight:600;color:var(--mute)}
+.gallery figure.ing{background:var(--bg);display:flex;flex-direction:column;justify-content:space-between;padding:22px}
+.gallery figure.ing svg{width:62%;height:auto;align-self:center;margin-top:8px}
+.slide-copy .ing-no{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.slide-copy h3{font-family:var(--serif);color:var(--plum);font-size:26px;line-height:1.1;margin:6px 0 6px}
+.slide-copy p{margin:0 0 8px;font-size:14px;color:var(--ink)}
+.gallery figure.photo .slide-copy{position:absolute;left:0;right:0;bottom:0;padding:60px 20px 20px;background:linear-gradient(180deg,rgba(74,20,32,0),rgba(74,20,32,.92) 55%)}
+.gallery figure.photo .slide-copy h3,.gallery figure.photo .slide-copy p{color:#fff}
+.gallery figure.photo .slide-copy .ing-no{color:#F6C7B0}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:12px}
+.dots i{width:6px;height:6px;border-radius:99px;background:var(--line);transition:.2s}
+.dots i.on{width:18px;background:var(--plum)}
+
+/* what is */
+.what{background:var(--sand)}
+.steps{display:grid;gap:12px;margin-top:20px}
+.step{display:flex;gap:14px;align-items:flex-start;background:var(--cream);border-radius:16px;padding:16px}
+.step .num{font-family:var(--serif);font-size:28px;color:var(--red);line-height:1;width:28px;flex:none}
+.step b{display:block;font-size:15px}
+.step span{font-size:13.5px;color:var(--mute)}
+.bridge{margin-top:18px;font-family:var(--hand);font-size:26px;color:var(--red);text-align:center;transform:rotate(-2deg)}
+
+/* texture */
+.texture{padding:0;position:relative;background:var(--plum);color:#fff}
+.texture img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;opacity:.95}
+.texture .cap{position:absolute;left:20px;right:20px;bottom:24px}
+.texture h2{color:#fff}
+.texture::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,transparent,rgba(74,20,32,.9));pointer-events:none}
+.texture .cap{z-index:2}
+
+/* taste journey */
+.journey{display:grid;gap:0;margin-top:18px;border-left:2px dashed var(--line);padding-left:18px}
+.journey div{position:relative;padding:0 0 18px}
+.journey div::before{content:"";position:absolute;left:-26px;top:4px;width:14px;height:14px;border-radius:99px;background:var(--c)}
+.journey b{font-size:16px;color:var(--plum)}
+.journey p{margin:2px 0 0;font-size:13.5px;color:var(--mute)}
+
+/* gift: envelope */
+.gift{margin:4px 20px 52px;position:relative;padding-top:34px;--env:#5E1723;--env2:#6C1C29;--env3:#7B2230}
+.env-flap{position:absolute;left:0;right:0;top:0;height:120px;background:var(--env2);transform-origin:50% 100%;transform:perspective(700px) rotateX(180deg);z-index:4;clip-path:polygon(0 100%,46% 4%,50% 0,54% 4%,100% 100%);border-radius:10px 10px 0 0}
+.env-back{position:absolute;left:0;right:0;top:118px;bottom:0;background:var(--env);border-radius:0 0 10px 10px;box-shadow:0 18px 30px -14px rgba(74,20,32,.45)}
+.letter{position:relative;z-index:1;margin:0 14px;background:#FFFCF5;border-radius:4px;padding:26px 20px 118px;text-align:center;box-shadow:0 2px 10px rgba(74,20,32,.18);transform:translateY(92px);clip-path:inset(-40px -40px 92px -40px);opacity:0}
+.env-flap{background:var(--env3)}
+.gift.open .env-flap{animation:flapOpen .6s cubic-bezier(.45,.05,.3,1) forwards}
+.gift.open .letter{animation:letterOut 1.35s cubic-bezier(.25,.8,.3,1) .5s forwards}
+@keyframes flapOpen{0%{transform:perspective(700px) rotateX(180deg);z-index:4;background:var(--env3)}49%{z-index:4;background:var(--env3)}50%{z-index:0;background:var(--env2)}100%{transform:perspective(700px) rotateX(0);z-index:0;background:var(--env2)}}
+@keyframes letterOut{0%{transform:translateY(92px) rotate(0);clip-path:inset(-40px -40px 92px -40px);opacity:0}14%{opacity:1}55%{transform:translateY(-10px) rotate(0);clip-path:inset(-40px -40px -40px -40px)}75%{transform:translateY(-4px) rotate(-3.5deg);clip-path:inset(-40px)}100%{transform:translateY(0) rotate(-2.5deg);clip-path:inset(-40px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.env-flap{transform:none;z-index:0;background:var(--env2)}.letter{transform:rotate(-2.5deg);clip-path:none;opacity:1}.gift.open .env-flap,.gift.open .letter{animation:none}}
+.letter .eyebrow{color:var(--red)}
+.letter h2{margin:6px 0 10px}
+.letter p{color:var(--ink);font-size:14.5px;margin:0 auto 18px;max-width:250px}
+.letter .btn{width:auto;display:inline-flex;padding:13px 26px}
+.env-front{position:absolute;z-index:2;left:0;right:0;bottom:0;height:150px;pointer-events:none}
+.env-front svg{display:block;width:100%;height:100%}
+.env-note{position:absolute;z-index:3;left:0;right:0;bottom:16px;text-align:center;font-family:var(--hand);font-size:22px;color:#F6E7D2;pointer-events:none}
+
+/* reviews */
+.love{padding-right:0;border-top:1px solid rgba(74,20,32,.08)}
+.love .lead{padding-right:20px}
+.rv-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px 0 0 -20px;padding:0 20px 6px;scrollbar-width:none}
+.rv-row::-webkit-scrollbar{display:none}
+.rv{flex:0 0 74%;margin:0;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.rv img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.rv figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.rv p{font-family:var(--serif);font-weight:500;font-size:17px;line-height:1.35;color:var(--plum);margin:0 0 12px;flex:1}
+.rv b{font-size:13px;color:var(--ink)}
+.rv span{font-size:12px;color:var(--mute)}
+.rv-more{display:inline-block;margin:14px 0 0;font-size:13.5px;font-weight:600;color:var(--red);text-decoration:none}
+
+/* reels / story / faq */
+.reel-card{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin-top:16px;text-decoration:none}
+.reel-card img{width:84px;height:112px;object-fit:cover;border-radius:12px}
+.reel-card b{display:block;color:var(--plum)}
+.reel-card span{font-size:13px;color:var(--mute)}
+.story-ph{aspect-ratio:4/3;border-radius:20px;background:repeating-linear-gradient(45deg,var(--sand),var(--sand) 12px,#EADCC7 12px,#EADCC7 24px);display:grid;place-items:center;color:var(--mute);font-size:13px;font-weight:600;margin:16px 0}
+.founders{margin:16px 0;position:relative}
+.founders img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 35%;border-radius:20px;display:block}
+.founders figcaption{position:absolute;left:14px;bottom:14px;background:#FFFCF5;transform:rotate(-3deg);padding:6px 12px;border-radius:6px;font-family:var(--hand);font-size:20px;color:var(--plum);box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.story-copy p{font-size:15.5px;color:var(--ink);margin:0 0 12px}
+.know-more{border:none;background:none;padding:2px 0;margin:0 0 6px;color:var(--red);font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;display:inline-flex;gap:4px;align-items:center}
+.know-more[aria-expanded=true] span{transform:rotate(-90deg)}
+.know-more span{text-decoration:none}
+.know-more span{transition:transform .2s;display:inline-block}
+.more[hidden]{display:none}
+.sign-en{font-family:var(--soft);font-style:italic;font-weight:700;font-size:14px;letter-spacing:.01em;color:#9A928C;line-height:1.2;margin:0 0 8px}
+.sign-names{font-size:13px;color:var(--mute);margin-top:-2px}
+.sign{font-family:var(--hand);font-size:30px;color:var(--red);margin-top:8px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{list-style:none;font-weight:600;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--red);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--mute);font-size:14px}
+.tbc{background:#FFF0D6;color:#8A5A00;font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px}
+footer{background:var(--plum);color:#E9CBD0;padding:44px 20px 82px;font-size:13px;overflow:hidden}
+footer .skyline{display:block;width:calc(100% + 40px);height:auto;max-width:none;margin:36px -20px 0;opacity:.34;pointer-events:none;user-select:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 22%,#000 55%);mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 22%,#000 55%)}
+footer .wordmark{color:#fff}
+footer nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+footer a{text-decoration:none}
+footer .credits{font-size:10.5px;opacity:.6;margin:0 0 12px}
+
+/* sticky bar */
+.sticky{position:fixed;bottom:0;left:50%;transform:translate(-50%,110%);width:100%;max-width:440px;z-index:30;background:rgba(255,252,247,.97);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;transition:transform .3s}
+.sticky[hidden]{display:none}
+.sticky.show{transform:translate(-50%,0)}
+.sticky .tot{font-weight:700;font-size:18px;color:var(--plum);line-height:1.1}
+.sticky .tot small{display:block;font-size:11.5px;font-weight:500;color:var(--mute)}
+.sticky .btn{flex:1;padding:14px}
+.wa{position:fixed;right:max(16px,calc(50% - 204px));bottom:96px;z-index:25;width:52px;height:52px;border-radius:99px;background:#25D366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.18);border:none}
+.wa svg{width:26px;height:26px;fill:#fff}
+.toast{position:fixed;top:70px;left:50%;transform:translate(-50%,-20px);opacity:0;background:var(--plum);color:#fff;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:40;transition:.25s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.hero video{display:none}}
+section,.gift{scroll-margin-top:64px}
+
+/* views (one page, many screens) */
+.view{display:none}
+.view.on{display:block}
+.sub{min-height:70vh;padding:0 0 40px}
+.subhead{padding:10px 12px 0}
+.back{border:none;background:none;color:var(--plum);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;padding:8px}
+.sub-body{padding:6px 20px 0}
+.sub-body h2{margin-top:4px}
+.steps-bar{display:flex;gap:6px;margin:6px 0 18px;font-size:10.5px;font-weight:700;letter-spacing:.08em;color:var(--mute)}
+.steps-bar span{flex:1;border-top:3px solid var(--line);padding-top:6px}
+.steps-bar span.on{border-color:var(--plum);color:var(--plum)}
+.steps-bar span.done{border-color:var(--chilli);color:var(--chilli)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.card h3{font-size:15px;margin:0 0 12px;color:var(--plum)}
+.field{display:block;margin:0 0 12px}
+.field>span{display:block;font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:16px;padding:12px 13px;border:1.5px solid var(--line);border-radius:12px;background:#FFFCF7;color:var(--ink);appearance:none}
+.field textarea{resize:none;height:84px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--plum)}
+.field .msg{display:none;color:var(--red);font-size:12px;margin-top:4px}
+.field.err input,.field.err select{border-color:var(--red)}
+.field.err .msg{display:block}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pre{display:flex}
+.pre b{display:grid;place-items:center;padding:0 12px;border:1.5px solid var(--line);border-right:none;border-radius:12px 0 0 12px;background:var(--sand);font-size:15px;color:var(--plum)}
+.pre input{border-radius:0 12px 12px 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--plum);margin:2px 0 0;flex:none}
+.check small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
+.gift-extra{margin-top:14px}
+.gift-extra[hidden]{display:none}
+.sumline{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}
+.sumline.tot{font-weight:700;font-size:17px;color:var(--plum);border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.sumline .free{color:#1E8E3E;font-weight:700}
+.mini-item{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.mini-item img{width:52px;height:52px;border-radius:10px;object-fit:cover}
+.mini-item b{display:block;font-size:14px}
+.mini-item span{font-size:12.5px;color:var(--mute)}
+.mini-item .p{margin-left:auto;font-weight:700}
+.pay-opt{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:#fff;cursor:pointer}
+.pay-opt input{accent-color:var(--plum);width:20px;height:20px;margin:0}
+.pay-opt b{display:block;font-size:15px}
+.pay-opt span{font-size:12.5px;color:var(--mute)}
+.pay-opt:has(input:checked){border-color:var(--plum);background:#FFFCF7;box-shadow:0 0 0 3px rgba(74,20,32,.08)}
+.fine{font-size:12px;color:var(--mute);text-align:center;margin:10px 0 0}
+.addr{font-size:14px;line-height:1.45}
+.edit-link{float:right;font-size:13px;font-weight:600;color:var(--red);background:none;border:none;padding:0}
+.done-hero{text-align:center;padding:26px 20px 8px}
+.tick{width:72px;height:72px;border-radius:99px;background:var(--mint);display:grid;place-items:center;margin:0 auto 14px}
+.tick svg{width:36px;height:36px;stroke:#1E8E3E;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.oid{display:inline-block;background:var(--sand);border-radius:99px;padding:6px 14px;font-weight:700;color:var(--plum);font-size:14px;letter-spacing:.04em}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 18px 32px}
+.tl li::before{content:"";position:absolute;left:6px;top:20px;bottom:-2px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li i{position:absolute;left:0;top:2px;width:14px;height:14px;border-radius:99px;border:2px solid var(--line);background:#fff}
+.tl li.done i{background:#1E8E3E;border-color:#1E8E3E}
+.tl li.now i{background:var(--chilli);border-color:var(--chilli);box-shadow:0 0 0 4px rgba(226,87,43,.2)}
+.tl li b{display:block;font-size:14.5px}
+.tl li span{font-size:12.5px;color:var(--mute)}
+.err-box{background:#FDE7E7;color:var(--red);border-radius:12px;padding:11px 14px;font-size:13.5px;margin:0 0 12px}
+.err-box[hidden]{display:none}
+.info h3{font-family:var(--serif);color:var(--plum);font-size:20px;margin:22px 0 6px}
+.info p,.info li{color:var(--ink);font-size:14.5px}
+.contact-btn{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;text-decoration:none;width:100%;text-align:left}
+.contact-btn .ci{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;flex:none}
+.contact-btn b{display:block;color:var(--plum)}
+.contact-btn span{font-size:13px;color:var(--mute)}
+
+/* drawers */
+.scrim{position:fixed;inset:0;background:rgba(30,10,15,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;bottom:0;z-index:60;background:var(--cream);width:min(88vw,380px);display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 40px rgba(0,0,0,.2)}
+.drawer.left{left:0;transform:translateX(-105%)}
+.drawer.right{right:0;transform:translateX(105%)}
+.drawer.open{transform:none}
+.dr-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dr-head b{font-family:var(--serif);font-size:22px;color:var(--plum)}
+.dr-body{flex:1;overflow-y:auto;padding:16px}
+.dr-foot{padding:14px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#FFFCF7}
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-list a{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;font-size:17px;font-weight:600;color:var(--plum);text-decoration:none;border-bottom:1px solid var(--line)}
+.menu-list a::after{content:"›";color:var(--red);font-size:22px;font-weight:400}
+.menu-list.small a{font-size:14.5px;font-weight:500;color:var(--ink);padding:11px 4px}
+.menu-shop{display:flex;gap:12px;align-items:center;background:var(--plum);color:#fff;border-radius:16px;padding:12px;text-decoration:none;margin-bottom:10px}
+.menu-shop img{width:58px;height:58px;border-radius:10px;object-fit:cover}
+.menu-shop b{display:block;font-family:var(--serif);font-size:18px}
+.menu-shop span{font-size:12.5px;color:#F6C7B0}
+.menu-label{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--mute);margin:20px 4px 2px}
+.ship-bar{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:13.5px;color:var(--plum)}
+.progress{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.progress i{display:block;height:100%;background:var(--chilli);border-radius:99px;transition:width .3s}
+.ship-bar button{border:none;background:none;color:var(--red);font-weight:700;padding:0;font-size:13.5px;text-decoration:underline}
+.line{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+.line img{width:76px;height:88px;border-radius:12px;object-fit:cover}
+.line .meta{flex:1;display:flex;flex-direction:column}
+.line .meta b{font-size:15px;color:var(--plum)}
+.line .meta span{font-size:12.5px;color:var(--mute)}
+.line .bottom{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:#FFFCF7}
+.stepper button{width:34px;height:34px;border:none;background:none;font-size:18px;color:var(--plum);font-weight:600}
+.stepper output{min-width:22px;text-align:center;font-weight:700}
+.remove{border:none;background:none;color:var(--mute);font-size:12.5px;text-decoration:underline;padding:0;margin-top:4px;align-self:flex-start}
+.empty{text-align:center;padding:30px 10px}
+.empty img{width:120px;height:150px;object-fit:cover;border-radius:16px;margin-bottom:14px}
+.empty b{display:block;font-family:var(--serif);font-size:22px;color:var(--plum)}
+.empty p{color:var(--mute);margin:6px 0 18px}
+.processing{position:fixed;inset:0;z-index:80;background:rgba(251,245,236,.96);display:none;place-items:center;text-align:center;color:var(--plum);font-weight:600}
+.processing.show{display:grid}
+.spin{width:42px;height:42px;border-radius:99px;border:4px solid var(--line);border-top-color:var(--red);margin:0 auto 14px;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+body.lock{overflow:hidden}
+</style>
+</head>
+<body>
+<div class="page">
+
+ <div class="ann"><b>Free shipping</b> above ₹1,000 · Ships in 3–5 days</div>
+
+ <header>
+  <button class="icon-btn" id="menuBtn" aria-label="Open menu" aria-controls="menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke-linecap="round"/></svg></button>
+  <a href="#top" aria-label="Twaka Co home"><img class="logo" src="assets/logo.png" alt="Twaka Co" onerror="this.outerHTML='<span class=&quot;wordmark&quot;>Twaka Co</span>'"></a>
+  <button class="icon-btn" id="cartBtn" aria-label="Open cart" aria-controls="cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cartCount" hidden>0</span></button>
+ </header>
+
+ <main class="view on" data-view="home">
+ <!-- HERO: the pull-apart texture moment from the reel -->
+ <div class="hero" id="top">
+  <img class="poster" src="assets/hero-poster.jpg" alt="">
+  <video src="assets/hero-texture.mp4" poster="assets/hero-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Plumberry Titaura being pulled apart to show its chewy texture"></video>
+  <div class="hero-copy">
+   <div class="kicker">Rooted in Nepal · Made in India</div>
+   <h1>Sour. Sweet. Spicy. <em>All at once.</em></h1>
+  </div>
+ </div>
+
+ <!-- BUY BOX -->
+ <section class="buy" id="buy">
+  <div class="inside-head"><span class="eyebrow">What’s inside</span><span class="count" id="slideCount">1 / 6</span></div>
+  <div class="gallery" id="gallery">
+   <figure class="photo"><img src="assets/plumberry-fruit.jpg" alt="Fresh, ripe red plums">
+    <div class="slide-copy"><span class="ing-no">01 · The fruit</span><h3>Made with 100% real fruit</h3><p>Ripe, juicy Plumberry. Nothing artificial.</p></div></figure>
+   <figure class="photo"><img src="assets/ing-sweet.jpg" alt="Close-up of sugar crystals" loading="lazy">
+    <div class="slide-copy"><span class="ing-no">02 · Sweet</span><h3>A touch of sweetness</h3><p>Just enough to balance the sour.</p><span class="tbc">confirm: sugar or jaggery</span></div></figure>
+   <figure class="photo"><img src="assets/ing-chilli.jpg" alt="A pile of dried red chillies" loading="lazy">
+    <div class="slide-copy"><span class="ing-no">03 · Spicy</span><h3>Red chilli</h3><p>The slow kick at the end. You can see the flakes in every piece.</p></div></figure>
+   <figure class="photo"><img src="assets/ing-salt.jpg" alt="Coarse pink Himalayan rock salt" loading="lazy">
+    <div class="slide-copy"><span class="ing-no">04 · Salty</span><h3>A pinch of salt</h3><p>Makes the tang pop.</p><span class="tbc">confirm: rock or black salt</span></div></figure>
+   <figure class="photo"><img src="assets/ing-timur.jpg" alt="Dried timur (Himalayan pepper) husks and seeds" loading="lazy">
+    <div class="slide-copy"><span class="ing-no">05 · The Nepali twist</span><h3>Timur</h3><p>Himalayan pepper with a gentle tingle, used in classic titaura.</p><span class="tbc">confirm if used</span></div></figure>
+   <figure class="photo"><img src="assets/pouch.jpg" alt="A pack of Twaka Co Plumberry Titaura held up by a plane window over the mountains" style="object-position:50% 40%">
+    <div class="slide-copy"><span class="ing-no">06 · By hand</span><h3>Cooked, spread, dried &amp; cut by hand</h3><p>Then packed fresh, ready to travel with you.</p></div></figure>
+  </div>
+  <div class="dots" id="dots"></div>
+
+  <div class="title-row">
+   <div><div class="eyebrow">Handmade · Small batch</div><h2>Plumberry Titaura</h2></div>
+  </div>
+  <div class="taste"><span class="chip sour">Sour</span><span class="chip sweet">Sweet</span><span class="chip spicy">Spicy</span><span class="chip salty">Salty</span></div>
+
+  <div class="picker" role="radiogroup" aria-label="Choose your pack">
+   <div class="picker-label">CHOOSE YOUR PACK</div>
+   <button class="pack" data-q="1" role="radio"><span class="radio"></span><span class="pk"><span class="name">1 pack</span><span class="sub">100 g · + ₹99 shipping</span></span><span class="amt">₹492<i>₹492 / pack</i></span></button>
+   <button class="pack" data-q="2" role="radio"><span class="radio"></span><span class="pk"><span class="name">2 packs</span><span class="sub">200 g · + ₹99 shipping</span><span class="save">Save ₹99</span></span><span class="amt"><span class="was">₹984</span>₹885<i>₹443 / pack</i></span></button>
+   <button class="pack best on" data-q="3" role="radio" aria-checked="true"><span class="flag">BEST VALUE · FREE SHIPPING</span><span class="radio"></span><span class="pk"><span class="name">3 packs</span><span class="sub">300 g · share with the gang</span><span class="save big">You save ₹297</span></span><span class="amt"><span class="was">₹1,476</span>₹1,179<i>₹393 / pack</i></span></button>
+  </div>
+  <button class="btn btn-red" id="addBtn" style="margin-bottom:12px">Add to cart · ₹1,179</button>
+  <div class="ship-note" id="shipNote">🎉 Shipping is free on this order.</div>
+  <div class="usp" aria-label="Why Twaka Co">
+   <div class="usp-label">THE TWAKA PROMISE</div>
+   <div class="usp-grid">
+    <div><div class="usp-ico"><svg viewBox="0 0 24 24"><path d="M12 21c-4.4 0-7-3-7-7 0-4.5 3.5-7.5 7-7.5s7 3 7 7.5c0 4-2.6 7-7 7z"/><path d="M12 6.5c0-2 1-3.5 3-4"/></svg></div>100% real fruit</div>
+    <div><div class="usp-ico"><span class="veg" aria-label="Vegetarian mark"></span></div>Pure veg</div>
+    <div><div class="usp-ico"><svg viewBox="0 0 24 24"><path d="M7 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1V5a1.5 1.5 0 0 1 3 0v6m0-4.5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v4.5c0 4-2.7 7-6.5 7-3 0-4.6-1.5-6-4L5 13.2a1.6 1.6 0 0 1 2.6-1.8L7 11"/></svg></div>Handmade</div>
+    <div><div class="usp-ico"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>No preservatives</div>
+    <div><div class="usp-ico"><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>Free shipping ₹1,000+</div>
+    <div><div class="usp-ico"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></div>Ships in 3–5 days</div>
+   </div>
+  </div>
+  <div class="assure">
+   <a href="#contact" style="text-decoration:none"><div style="height:100%"><b>💬 Questions?</b>Message us anytime ›</div></a>
+   <div><b>🔒 Secure payment</b>UPI & cards <span class="tbc">confirm</span></div>
+  </div>
+ </section>
+
+ <!-- WHAT IS TITAURA (copy taken from the founder's own reel) -->
+ <section class="what" id="what">
+  <div class="eyebrow">New to titaura?</div>
+  <h2>A snack every Nepali kid grew up on</h2>
+  <p class="lead">Titaura is a Nepali fruit snack: chewy sheets of fruit, cooked down and spiced. The classic is made with a very sour fruit we call <b>lapsi</b> (hog plum). Ours is <b>Plumberry</b>.</p>
+  <div class="bridge">think aam papad, but from the Himalayas ↓</div>
+ </section>
+
+ <!-- TEXTURE -->
+ <section class="texture">
+  <img src="assets/product-macro.jpg" alt="Close-up of Plumberry Titaura texture">
+  <div class="cap"><div class="kicker">Look closer</div><h2>Glossy, chewy, flecked with chilli.</h2></div>
+ </section>
+
+ <!-- TASTE JOURNEY -->
+ <section id="taste">
+  <div class="eyebrow">How it tastes</div>
+  <h2>Every bite hits in stages</h2>
+  <div class="journey">
+   <div style="--c:#F3DC7A"><b>1 · Sour first</b><p>Your face scrunches up. That’s the fun part.</p></div>
+   <div style="--c:#F2BCC6"><b>2 · Then sweet & salty</b><p>The fruit’s own sweetness comes through.</p></div>
+   <div style="--c:var(--chilli)"><b>3 · Then the spice</b><p>A slow chilli kick to finish. One sheet is never enough.</p></div>
+  </div>
+ </section>
+
+
+ <!-- REVIEWS: real feedback from the "Titaura Lovers" Instagram highlight -->
+ <section id="love" class="love">
+  <div class="eyebrow">Titaura Lovers</div>
+  <h2>What people are saying</h2>
+  <p class="lead">Straight from our customers’ Instagram stories.</p>
+  <div class="rv-row" id="rvRow">
+<figure class="rv"><img src="assets/review-1.jpg" alt="Customer’s Instagram story with a pack of Twaka Co Plumberry Titaura" loading="lazy" style="object-position:50% 45%"><figcaption><p>“This tastes exactly like Nepal ko titaura 🤩 Being away from Nepal, this was the one thing I used to crave.”</p><b>Tanu</b><span>Mumbai · grew up in Nepal</span></figcaption></figure>
+<figure class="rv"><img src="assets/review-5.jpg" alt="Customer’s Instagram story with a pack of Twaka Co Plumberry Titaura" loading="lazy" style="object-position:50% 35%"><figcaption><p>“My mind is ABSOLUTELY blown. I ordered four packets… one packet is already gone. So tangy, sour, spicy and just so tasty. I’m obsessed.”</p><b>First-time titaura eater</b></figcaption></figure>
+<figure class="rv"><img src="assets/review-2.jpg" alt="Customer’s Instagram story with a pack of Twaka Co Plumberry Titaura" loading="lazy" style="object-position:50% 18%"><figcaption><p>“Heart and tongue both are screaming dherai maya!! Can’t stop at one! ❤️”</p><b>A happy mum & daughter</b></figcaption></figure>
+<figure class="rv"><img src="assets/review-4.jpg" alt="Customer’s Instagram story with a pack of Twaka Co Plumberry Titaura" loading="lazy" style="object-position:50% 62%"><figcaption><p>“For that imli wali craving, a healthier swap for sugary chilli tamarind.”</p><b>Dr. Sana</b></figcaption></figure>
+<figure class="rv"><img src="assets/review-7.jpg" alt="Customer’s Instagram story with a pack of Twaka Co Plumberry Titaura" loading="lazy" style="object-position:50% 50%"><figcaption><p>“Stuff soo good it got over in one sitting 😭”</p><b>Titaura lover</b></figcaption></figure>
+<figure class="rv"><img src="assets/review-6.jpg" alt="Customer’s Instagram story with a pack of Twaka Co Plumberry Titaura" loading="lazy" style="object-position:50% 55%"><figcaption><p>“Only a Nepali can truly understand what titaura means to us ❤️ Thank you for this!”</p><b>Diksha</b></figcaption></figure>
+<figure class="rv"><img src="assets/review-3.jpg" alt="Customer’s Instagram story with a pack of Twaka Co Plumberry Titaura" loading="lazy" style="object-position:50% 45%"><figcaption><p>“Guys, must have it.”</p><b>Kunal</b></figcaption></figure>
+  </div>
+  <a class="rv-more" href="https://www.instagram.com/twakaco_/" target="_blank" rel="noopener">See all on Instagram › <b>@twakaco_</b></a>
+ </section>
+
+ <!-- GIFT BANNER -->
+ <div class="gift" id="gift">
+  <div class="env-flap" aria-hidden="true"></div>
+  <div class="env-back" aria-hidden="true"></div>
+  <div class="letter">
+   <div class="eyebrow">🎁 Gifting</div>
+   <h2>Gift it to a chatora friend</h2>
+   <p>Tick “this is a gift” at checkout, add a note, and we’ll ship it straight to them.</p>
+   <button class="btn btn-red" id="giftBtn">Send a pack</button>
+  </div>
+  <div class="env-front" aria-hidden="true"><svg viewBox="0 0 340 150" preserveAspectRatio="none"><polygon points="0,0 138,92 202,92 340,0 340,140 330,150 10,150 0,140" fill="#6C1C29"/><polygon points="0,150 0,140 126,86 214,86 340,140 340,150" fill="#7B2230"/><polyline points="0,0 138,92 202,92 340,0" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="1.2"/><polyline points="4,146 126,86 214,86 336,146" fill="none" stroke="rgba(0,0,0,.14)" stroke-width="1"/></svg></div>
+  <div class="env-note" aria-hidden="true">for my fellow chatora ♥</div>
+ </div>
+
+
+ <!-- STORY -->
+ <section id="story" style="background:var(--sand)">
+  <div class="eyebrow">Our story</div>
+  <h2>A little piece of Nepal, handmade with love.</h2>
+  <figure class="founders"><img src="assets/founders.jpg" alt="Twaka Co founders Siwwanii and Prackhar holding packs of Plumberry Titaura, with a plate of lit diyas" loading="lazy"><figcaption>Siwwanii &amp; Prackhar ♥</figcaption></figure>
+  <div class="story-copy">
+   <p>Hi, I’m Siwwanii, a Nepali living in Mumbai. On Instagram you might know me as the <b>“Titaura girl”</b>.</p>
+   <div class="more" id="storyMore" hidden>
+   <p>Twaka Co is my tribute to home. Titaura is the taste of Nepal, and I wanted people here to experience a little piece of it.</p>
+   <p>Prackhar and I make our Plumberry Titaura by hand, in small batches: real fruit, no artificial colours, no preservatives. Every order goes out with a handwritten note from us.</p>
+   </div>
+   <button class="know-more" id="storyBtn" aria-expanded="false" aria-controls="storyMore">Know more <span>›</span></button>
+  </div>
+  <div class="sign">Dherai Maya ♥</div>
+  <div class="sign-en">lots of love</div>
+  <div class="sign-names">Siwwanii &amp; Prackhar, Twaka Co</div>
+ </section>
+
+ <!-- FAQ -->
+ <section id="faq">
+  <div class="eyebrow">Questions</div>
+  <h2>Good to know</h2>
+  <details open><summary>How much is shipping?</summary><p>₹99 per order. Free on orders above ₹1,000, so 3 packs ship free.</p></details>
+  <details><summary>When will my order ship?</summary><p>Every order is dispatched within 3–5 days of payment.</p></details>
+  <details><summary>How spicy is it?</summary><p>Sour first, then sweet and salty, then a chilli kick at the end. <span class="tbc">confirm spice level</span></p></details>
+  <details><summary>How should I store it?</summary><p>Keep it in the fridge once it arrives. <span class="tbc">shelf life to confirm</span></p></details>
+  <details><summary>Can I send it as a gift?</summary><p>Yes. Tick “this is a gift” at checkout, add a note and enter their address.</p></details>
+  <a class="btn btn-ghost" style="margin-top:22px" href="#contact">💬 Still curious? Message us</a>
+ </section>
+
+ </main>
+ <!-- CHECKOUT: step 1, details -->
+ <main class="view sub" data-view="checkout">
+  <div class="subhead"><button class="back" data-back="cart">‹ Back to cart</button></div>
+  <div class="sub-body">
+   <div class="steps-bar"><span class="done">1 · CART</span><span class="on">2 · DETAILS</span><span>3 · PAY</span></div>
+   <h2>Where should it go?</h2>
+   <div class="err-box" id="coErr" hidden>Please fill in the highlighted fields.</div>
+   <form id="coForm" novalidate>
+    <div class="card">
+     <h3>Your details</h3>
+     <label class="field" data-f="name"><span>Full name</span><input name="name" autocomplete="name" placeholder="e.g. Aditi Sharma"><div class="msg">Please enter your name.</div></label>
+     <label class="field" data-f="phone"><span>Mobile number <small style="font-weight:400">(for delivery updates)</small></span><div class="pre"><b>+91</b><input name="phone" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit number"></div><div class="msg">Enter a 10-digit mobile number.</div></label>
+     <label class="field" data-f="email"><span>Email <small style="font-weight:400">(optional, for your receipt)</small></span><input name="email" type="email" autocomplete="email" placeholder="you@example.com"><div class="msg">That email doesn’t look right.</div></label>
+    </div>
+
+    <div class="card">
+     <label class="check"><input type="checkbox" id="coGift"><span>🎁 This is a gift<small>We’ll ship it to them with your note, and leave the price off.</small></span></label>
+     <div class="gift-extra" id="coGiftExtra" hidden>
+      <label class="field" data-f="to"><span>Their name</span><input name="to" placeholder="Who is it for?"><div class="msg">Who should we address it to?</div></label>
+      <label class="field" data-f="toPhone"><span>Their mobile <small style="font-weight:400">(so the courier can reach them)</small></span><div class="pre"><b>+91</b><input name="toPhone" inputmode="numeric" maxlength="10" placeholder="10-digit number"></div><div class="msg">Enter a 10-digit mobile number.</div></label>
+      <label class="field"><span>Gift note <small style="font-weight:400" id="noteCount">0 / 150</small></span><textarea name="note" id="coNote" maxlength="150" placeholder="For my fellow chatora ♥"></textarea></label>
+     </div>
+    </div>
+
+    <div class="card">
+     <h3 id="addrTitle">Delivery address</h3>
+     <label class="field" data-f="line1"><span>House / flat no. and street</span><input name="line1" autocomplete="address-line1"><div class="msg">Please enter the address.</div></label>
+     <label class="field"><span>Area / landmark <small style="font-weight:400">(optional)</small></span><input name="line2" autocomplete="address-line2"></label>
+     <div class="row2">
+      <label class="field" data-f="pin"><span>Pincode</span><input name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"><div class="msg">6-digit pincode.</div></label>
+      <label class="field" data-f="city"><span>City</span><input name="city" autocomplete="address-level2"><div class="msg">Enter the city.</div></label>
+     </div>
+     <label class="field" data-f="state"><span>State</span><select name="state" autocomplete="address-level1"><option value="">Choose state</option></select><div class="msg">Choose a state.</div></label>
+    </div>
+
+    <div class="card" id="coSummary"></div>
+    <button class="btn btn-red" type="submit" id="coNext">Continue to payment</button>
+    <p class="fine">Dispatched within 3–5 days of payment.</p>
+   </form>
+  </div>
+ </main>
+
+ <!-- CHECKOUT: step 2, pay -->
+ <main class="view sub" data-view="pay">
+  <div class="subhead"><button class="back" data-go="#checkout">‹ Back to details</button></div>
+  <div class="sub-body">
+   <div class="steps-bar"><span class="done">1 · CART</span><span class="done">2 · DETAILS</span><span class="on">3 · PAY</span></div>
+   <h2>Almost there</h2>
+   <div class="card"><h3>Delivering to <button class="edit-link" data-go="#checkout">Edit</button></h3><div class="addr" id="payAddr"></div></div>
+   <div class="card" id="paySummary"></div>
+   <div class="picker-label" style="margin:4px 0 10px">PAY WITH</div>
+   <label class="pay-opt"><input type="radio" name="pm" value="UPI" checked><span><b>UPI</b><span>Google Pay, PhonePe, Paytm or any UPI app</span></span></label>
+   <label class="pay-opt"><input type="radio" name="pm" value="Card"><span><b>Debit / credit card</b><span>Visa, Mastercard, RuPay</span></span></label>
+   <label class="pay-opt"><input type="radio" name="pm" value="Net banking"><span><b>Net banking</b><span>All major Indian banks</span></span></label>
+   <button class="btn btn-red" id="payBtn" style="margin-top:6px">Pay ₹0</button>
+   <p class="fine">🔒 You’ll finish paying on a secure payment page. <span class="tbc">payment gateway to confirm</span><br>Prototype: no real money is taken.</p>
+  </div>
+ </main>
+
+ <!-- ORDER CONFIRMED -->
+ <main class="view sub" data-view="order">
+  <div class="done-hero">
+   <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+   <div class="eyebrow">Payment received</div>
+   <h2 style="margin:6px 0 10px">Dherai maya! Your titaura is on its way soon.</h2>
+   <span class="oid" id="oId">#TWK00000</span>
+  </div>
+  <div class="sub-body">
+   <div class="card"><h3>What happens next</h3><ul class="tl" id="oTl"></ul></div>
+   <div class="card" id="oSummary"></div>
+   <div class="card"><h3>Delivering to</h3><div class="addr" id="oAddr"></div></div>
+   <a class="btn btn-red" href="#track" id="oTrack">Track this order</a>
+   <a class="btn btn-ghost" href="#top" style="margin-top:10px">Back to home</a>
+   <p class="fine">We’ll send updates by SMS to the number you gave us. Save your order ID to track it.</p>
+  </div>
+ </main>
+
+ <!-- TRACK ORDER -->
+ <main class="view sub" data-view="track">
+  <div class="subhead"><button class="back" data-go="#top">‹ Home</button></div>
+  <div class="sub-body">
+   <div class="eyebrow">Track order</div>
+   <h2>Where’s my titaura?</h2>
+   <p class="lead" style="margin-bottom:16px">Enter the order ID from your confirmation and the mobile number you ordered with.</p>
+   <div class="err-box" id="trErr" hidden>We couldn’t find that order. Check the ID and number, or message us.</div>
+   <form id="trForm" novalidate>
+    <label class="field" data-f="oid"><span>Order ID</span><input name="oid" placeholder="e.g. TWK48213" autocapitalize="characters"><div class="msg">Enter your order ID.</div></label>
+    <label class="field" data-f="phone"><span>Mobile number</span><div class="pre"><b>+91</b><input name="phone" inputmode="numeric" maxlength="10"></div><div class="msg">Enter a 10-digit mobile number.</div></label>
+    <button class="btn btn-red" type="submit">Track order</button>
+   </form>
+   <div id="trResult" style="margin-top:18px"></div>
+  </div>
+ </main>
+
+ <!-- SHIPPING & REFUNDS -->
+ <main class="view sub info" data-view="shipping">
+  <div class="subhead"><button class="back" data-go="#top">‹ Home</button></div>
+  <div class="sub-body">
+   <div class="eyebrow">Policies</div>
+   <h2>Shipping &amp; refunds</h2>
+   <h3>Shipping</h3>
+   <ul><li>₹99 per order, anywhere in India.</li><li>Free shipping on orders above ₹1,000 (that’s 3 packs).</li><li>Every order is packed by hand and dispatched within 3–5 days of payment.</li><li>You’ll get your tracking details by SMS once it ships.</li></ul>
+   <h3>Gifts</h3>
+   <p>Tick “This is a gift” at checkout. We ship to their address with your note and no price on the slip.</p>
+   <h3>Refunds &amp; replacements</h3>
+   <p>Titaura is food, so we can’t take opened packs back. If your pack arrives damaged or wrong, message us within 48 hours with a photo and we’ll make it right. <span class="tbc">refund policy to confirm</span></p>
+   <a class="btn btn-ghost" href="#contact" style="margin-top:20px">Message us</a>
+  </div>
+ </main>
+
+ <!-- PRIVACY -->
+ <main class="view sub info" data-view="privacy">
+  <div class="subhead"><button class="back" data-go="#top">‹ Home</button></div>
+  <div class="sub-body">
+   <div class="eyebrow">Policies</div>
+   <h2>Privacy &amp; terms</h2>
+   <h3>What we collect</h3>
+   <p>Your name, mobile number, email (if you give it) and delivery address, only so we can deliver your order and send updates.</p>
+   <h3>What we don’t do</h3>
+   <p>We don’t sell or share your details with anyone except the courier delivering your pack. Payments are handled by our payment partner; we never see your card details.</p>
+   <p><span class="tbc">full privacy policy and terms to be written with the brand</span></p>
+  </div>
+ </main>
+
+ <!-- CONTACT -->
+ <main class="view sub" data-view="contact">
+  <div class="subhead"><button class="back" data-go="#top">‹ Home</button></div>
+  <div class="sub-body">
+   <div class="eyebrow">Contact</div>
+   <h2>Say namaste 👋</h2>
+   <p class="lead" style="margin-bottom:18px">Questions about an order, gifting or bulk packs? We usually reply within a day.</p>
+   <button class="contact-btn" id="waBtn"><span class="ci" style="background:#DCF8E6">💬</span><span><b>WhatsApp</b><span>Chat with us <span class="tbc">number to add</span></span></span></button>
+   <a class="contact-btn" href="https://ig.me/m/twakaco_" target="_blank" rel="noopener"><span class="ci" style="background:#FBE0E4">📸</span><span><b>Instagram DM</b><span>@twakaco_</span></span></a>
+   <button class="contact-btn" id="mailBtn"><span class="ci" style="background:var(--sand)">✉️</span><span><b>Email</b><span>For bulk and corporate gifting <span class="tbc">email to add</span></span></span></button>
+   <a class="btn btn-ghost" href="#track" style="margin-top:10px">Track an order instead</a>
+  </div>
+ </main>
+ <footer>
+  <span class="wordmark">Twaka Co</span>
+  <p style="margin:8px 0 0">Plumberry Titaura. Handmade, small batch.</p>
+  <nav><a href="#track">Track order</a><a href="#contact">Contact us</a><a href="#shipping">Shipping & refunds</a><a href="#privacy">Privacy & terms</a><a href="https://www.instagram.com/twakaco_/" target="_blank" rel="noopener">Instagram @twakaco_</a><span>FSSAI no. <span class="tbc">confirm</span></span></nav>
+  <p class="credits">Ingredient photos via Wikimedia Commons: sugar by Tobias Erbsland, salt by Ivar Leidus (CC BY-SA 4.0); dried chillies by Marek Ślusarczyk (CC BY 3.0); timur by Ragesoss (CC BY-SA 3.0).</p>
+  <p style="margin:0">Rooted in Nepal 🇳🇵 · Made in India 🇮🇳</p>
+  <img class="skyline" src="assets/nepal-skyline.webp" width="720" height="434" alt="" aria-hidden="true" decoding="async">
+ </footer>
+</div>
+
+<!-- sticky buy bar -->
+<div class="sticky" id="sticky">
+ <div class="tot" id="stickyTot">₹1,179<small>3 packs · free shipping</small></div>
+ <button class="btn btn-red" id="stickyBtn">Add to cart</button>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- MENU -->
+<aside class="drawer left" id="menu" aria-label="Menu" aria-hidden="true">
+ <div class="dr-head"><img class="logo" src="assets/logo.png" alt="Twaka Co" style="height:26px"><button class="icon-btn" data-close aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button></div>
+ <div class="dr-body">
+  <a class="menu-shop" href="#buy"><img src="assets/pouch.jpg" alt=""><span><b>Plumberry Titaura</b><span>100 g packs · Shop now ›</span></span></a>
+  <ul class="menu-list">
+   <li><a href="#what">What is titaura?</a></li>
+   <li><a href="#taste">How it tastes</a></li>
+   <li><a href="#gift">Gift a pack</a></li>
+   <li><a href="#love">Reviews</a></li>
+   <li><a href="#story">Our story</a></li>
+   <li><a href="#faq">FAQs</a></li>
+  </ul>
+  <div class="menu-label">HELP</div>
+  <ul class="menu-list small">
+   <li><a href="#track">Track your order</a></li>
+   <li><a href="#shipping">Shipping &amp; refunds</a></li>
+   <li><a href="#contact">Contact us</a></li>
+   <li><a href="#privacy">Privacy &amp; terms</a></li>
+  </ul>
+ </div>
+ <div class="dr-foot" style="font-size:13px;color:var(--mute)">Rooted in Nepal 🇳🇵 · Made in India 🇮🇳</div>
+</aside>
+
+<!-- CART -->
+<aside class="drawer right" id="cart" aria-label="Cart" aria-hidden="true">
+ <div class="dr-head"><b id="cartTitle">Your cart</b><button class="icon-btn" data-close aria-label="Close cart"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg></button></div>
+ <div class="dr-body" id="cartBody"></div>
+ <div class="dr-foot" id="cartFoot"></div>
+</aside>
+
+<div class="processing" id="processing"><div><div class="spin"></div>Confirming your payment…</div></div>
+
+<div class="toast" id="toast">Added to cart</div>
+
+<script>
+const PRICE=393, SHIP=99, FREE_AT=1000, MAXQ=20;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>'₹'+n.toLocaleString('en-IN');
+const calc=q=>{const sub=PRICE*q,ship=q&&sub<=FREE_AT?SHIP:0;return{sub,ship,tot:sub+ship}};
+const packsTxt=q=>q+(q===1?' pack':' packs');
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- saved state ---------- */
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get('twaka_cart',{qty:0,gift:false});
+let details=store.get('twaka_details',{});
+const saveCart=()=>{store.set('twaka_cart',cart);renderCart();};
+
+/* ---------- toast ---------- */
+let tt;function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),1800);}
+
+/* ---------- pack picker on the product ---------- */
+let qty=3;
+const packs=$$('.pack');
+function update(){
+ const {ship,tot}=calc(qty);
+ packs.forEach(p=>{const on=+p.dataset.q===qty;p.classList.toggle('on',on);p.setAttribute('aria-checked',on)});
+ $('#addBtn').textContent='Add to cart · '+fmt(tot);
+ $('#stickyTot').innerHTML=fmt(tot)+'<small>'+packsTxt(qty)+(ship?' · incl. ₹99 shipping':' · free shipping')+'</small>';
+ const note=$('#shipNote'), single=calc(1).tot;
+ if(qty>=3){note.className='ship-note';note.textContent='🎉 Best value: you save '+fmt(single*qty-tot)+' compared with buying packs one by one.';}
+ else if(qty===2){note.className='ship-note warn';note.textContent='For just '+fmt(calc(3).tot-tot)+' more, get a 3rd pack and free shipping.';}
+ else{note.className='ship-note warn';note.textContent='3 packs work out to '+fmt(PRICE)+' a pack with free shipping, '+fmt(single-PRICE)+' less per pack.';}
+}
+packs.forEach(p=>p.addEventListener('click',()=>{qty=+p.dataset.q;update();}));
+function addToCart(){cart.qty=Math.min(MAXQ,cart.qty+qty);saveCart();openDrawer('cart');}
+$('#addBtn').addEventListener('click',addToCart);
+$('#stickyBtn').addEventListener('click',addToCart);
+
+/* ---------- drawers ---------- */
+let openId=null;
+function openDrawer(id){closeDrawer(true);openId=id;const d=document.getElementById(id);d.classList.add('open');d.setAttribute('aria-hidden','false');$('#scrim').classList.add('show');document.body.classList.add('lock');setTimeout(()=>d.querySelector('[data-close]').focus({preventScroll:true}),50);}
+function closeDrawer(quiet){if(!openId)return;const d=document.getElementById(openId);d.classList.remove('open');d.setAttribute('aria-hidden','true');$('#scrim').classList.remove('show');document.body.classList.remove('lock');openId=null;}
+$('#menuBtn').addEventListener('click',()=>openDrawer('menu'));
+$('#cartBtn').addEventListener('click',()=>openDrawer('cart'));
+$('#scrim').addEventListener('click',()=>closeDrawer());
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>closeDrawer()));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer();});
+
+/* ---------- cart drawer ---------- */
+function renderCart(){
+ const q=cart.qty,{sub,ship,tot}=calc(q),b=$('#cartCount');
+ b.hidden=!q;b.textContent=q;
+ $('#cartTitle').textContent=q?'Your cart ('+q+')':'Your cart';
+ if(!q){
+  $('#cartBody').innerHTML='<div class="empty"><img src="assets/pouch.jpg" alt=""><b>Your cart is empty</b><p>Sour, sweet, spicy, all at once. Go on.</p><a class="btn btn-red" href="#buy">Choose a pack</a></div>';
+  $('#cartFoot').innerHTML='';$('#cartFoot').hidden=true;return;
+ }
+ $('#cartFoot').hidden=false;
+ const away=FREE_AT+1-sub, more=Math.ceil(away/PRICE);
+ const bar=ship
+  ?'You’re <b>'+fmt(away)+'</b> away from free shipping. <button data-more>Add '+packsTxt(more)+'</button><div class="progress"><i style="width:'+Math.round(sub/FREE_AT*100)+'%"></i></div>'
+  :'🎉 <b>You’ve unlocked free shipping.</b><div class="progress"><i style="width:100%;background:#1E8E3E"></i></div>';
+ $('#cartBody').innerHTML=
+  '<div class="ship-bar">'+bar+'</div>'+
+  '<div class="line"><img src="assets/pouch.jpg" alt=""><div class="meta"><b>Plumberry Titaura</b><span>100 g each · '+fmt(PRICE)+' / pack</span><button class="remove" data-rm>Remove</button>'+
+  '<div class="bottom"><div class="stepper"><button data-dec aria-label="One less">−</button><output>'+q+'</output><button data-inc aria-label="One more">+</button></div><b>'+fmt(sub)+'</b></div></div></div>'+
+  '<div class="card"><label class="check"><input type="checkbox" id="cartGift"'+(cart.gift?' checked':'')+'><span>🎁 This is a gift<small>Add their address and a note at checkout. No price on the slip.</small></span></label></div>'+
+  '<div class="sumline"><span>Subtotal</span><span>'+fmt(sub)+'</span></div>'+
+  '<div class="sumline"><span>Shipping</span><span>'+(ship?fmt(ship):'<span class="free">FREE</span>')+'</span></div>'+
+  '<div class="sumline tot"><span>Total</span><span>'+fmt(tot)+'</span></div>';
+ $('#cartFoot').innerHTML='<a class="btn btn-red" href="#checkout">Checkout · '+fmt(tot)+'</a><p class="fine" style="margin-top:8px">Dispatched within 3–5 days of payment</p>';
+}
+$('#cartBody').addEventListener('click',e=>{
+ const t=e.target;
+ if(t.closest('[data-inc]')){cart.qty=Math.min(MAXQ,cart.qty+1);saveCart();}
+ else if(t.closest('[data-dec]')){cart.qty=Math.max(0,cart.qty-1);saveCart();}
+ else if(t.closest('[data-rm]')){cart.qty=0;saveCart();toast('Removed from cart');}
+ else if(t.closest('[data-more]')){cart.qty=Math.min(MAXQ,cart.qty+Math.ceil((FREE_AT+1-PRICE*cart.qty)/PRICE));saveCart();toast('Free shipping unlocked 🎉');}
+});
+$('#cartBody').addEventListener('change',e=>{if(e.target.id==='cartGift'){cart.gift=e.target.checked;store.set('twaka_cart',cart);}});
+
+/* gift banner: turn on gift mode and take them to the packs */
+$('#giftBtn').addEventListener('click',()=>{cart.gift=true;store.set('twaka_cart',cart);renderCart();go('#buy');toast('🎁 Gift mode on. Pick a pack.');});
+
+/* ---------- router: one page, many screens ---------- */
+const views=$$('.view'), SCREENS=['checkout','pay','order','track','shipping','privacy','contact'];
+function show(name){views.forEach(v=>v.classList.toggle('on',v.dataset.view===name));$('#sticky').hidden=name!=='home';document.title=(name==='home'?'Plumberry Titaura':name[0].toUpperCase()+name.slice(1))+' · Twaka Co';}
+function route(){
+ closeDrawer();
+ const h=location.hash||'';
+ const raw=h.slice(1), oid=raw.startsWith('order-')?raw.slice(6):null, name=oid?'order':raw;
+ if(SCREENS.includes(name)){
+  if(name==='checkout'&&!cart.qty){history.replaceState(null,'','#buy');return route();}
+  if(name==='pay'&&(!cart.qty||!details.phone)){history.replaceState(null,'','#checkout');return route();}
+  show(name);
+  if(name==='checkout')fillCheckout();
+  if(name==='pay')fillPay();
+  if(name==='order')fillOrder(oid);
+  if(name==='track')fillTrack();
+  window.scrollTo({top:0,behavior:'instant'});
+ }else{
+  show('home');
+  const el=h&&h!=='#top'?document.getElementById(h.slice(1)):null;
+  requestAnimationFrame(()=>el?el.scrollIntoView({behavior:'smooth'}):window.scrollTo({top:0,behavior:'smooth'}));
+ }
+}
+function go(h){if(location.hash===h)route();else location.hash=h;}
+window.addEventListener('hashchange',route);
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(a){e.preventDefault();go(a.getAttribute('href'));return;}
+ const g=e.target.closest('[data-go]');
+ if(g){go(g.dataset.go);return;}
+ if(e.target.closest('[data-back="cart"]')){go('#buy');setTimeout(()=>openDrawer('cart'),350);}
+});
+
+/* ---------- checkout ---------- */
+const STATES=['Andaman and Nicobar Islands','Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chandigarh','Chhattisgarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu and Kashmir','Jharkhand','Karnataka','Kerala','Ladakh','Lakshadweep','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Puducherry','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+const form=$('#coForm');
+form.state.insertAdjacentHTML('beforeend',STATES.map(s=>'<option>'+s+'</option>').join(''));
+const giftBox=$('#coGift');
+function syncGift(){const on=giftBox.checked;$('#coGiftExtra').hidden=!on;$('#addrTitle').textContent=on?'Their delivery address':'Delivery address';}
+giftBox.addEventListener('change',()=>{cart.gift=giftBox.checked;store.set('twaka_cart',cart);syncGift();});
+$('#coNote').addEventListener('input',e=>$('#noteCount').textContent=e.target.value.length+' / 150');
+['phone','toPhone','pin'].forEach(n=>form[n].addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,'')));
+form.addEventListener('input',e=>{const f=e.target.closest('.field');if(f)f.classList.remove('err');});
+function summaryHTML(){const {sub,ship,tot}=calc(cart.qty);return '<h3>Order summary</h3><div class="mini-item"><img src="assets/pouch.jpg" alt=""><span><b>Plumberry Titaura</b><span>'+packsTxt(cart.qty)+' · 100 g each</span></span><span class="p">'+fmt(sub)+'</span></div><div class="sumline"><span>Shipping</span><span>'+(ship?fmt(ship):'<span class="free">FREE</span>')+'</span></div><div class="sumline tot"><span>Total</span><span>'+fmt(tot)+'</span></div>';}
+function fillCheckout(){
+ ['name','phone','email','to','toPhone','note','line1','line2','pin','city','state'].forEach(k=>{if(details[k]!=null)form[k].value=details[k];});
+ giftBox.checked=!!cart.gift;syncGift();$('#noteCount').textContent=form.note.value.length+' / 150';
+ $('#coSummary').innerHTML=summaryHTML();$('#coErr').hidden=true;$$('#coForm .field').forEach(f=>f.classList.remove('err'));
+}
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=k=>form[k].value.trim(), bad=[];
+ const need=(k,ok)=>{if(!ok)bad.push(k);};
+ need('name',v('name').length>1);
+ need('phone',/^[6-9]\d{9}$/.test(v('phone')));
+ need('email',!v('email')||/^\S+@\S+\.\S+$/.test(v('email')));
+ if(giftBox.checked){need('to',v('to').length>1);need('toPhone',/^[6-9]\d{9}$/.test(v('toPhone')));}
+ need('line1',v('line1').length>3);
+ need('pin',/^[1-9]\d{5}$/.test(v('pin')));
+ need('city',v('city').length>1);
+ need('state',!!v('state'));
+ $$('#coForm .field').forEach(f=>f.classList.toggle('err',bad.includes(f.dataset.f)));
+ if(bad.length){$('#coErr').hidden=false;const first=form.querySelector('.field.err input,.field.err select');first.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(()=>first.focus({preventScroll:true}),300);return;}
+ details={};['name','phone','email','to','toPhone','note','line1','line2','pin','city','state'].forEach(k=>details[k]=v(k));
+ store.set('twaka_details',details);
+ go('#pay');
+});
+function addrHTML(d,gift){return (gift?'<b>'+esc(d.to)+'</b> · +91 '+esc(d.toPhone)+'<br>':'<b>'+esc(d.name)+'</b> · +91 '+esc(d.phone)+'<br>')+esc(d.line1)+(d.line2?', '+esc(d.line2):'')+'<br>'+esc(d.city)+', '+esc(d.state)+' '+esc(d.pin)+(gift&&d.note?'<br><span style="color:var(--mute)">🎁 Note: “'+esc(d.note)+'”</span>':'');}
+
+/* ---------- pay ---------- */
+function fillPay(){$('#payAddr').innerHTML=addrHTML(details,cart.gift);$('#paySummary').innerHTML=summaryHTML();$('#payBtn').textContent='Pay '+fmt(calc(cart.qty).tot)+' securely';}
+$('#payBtn').addEventListener('click',()=>{
+ const pm=document.querySelector('input[name=pm]:checked').value;
+ $('#processing').classList.add('show');
+ setTimeout(()=>{
+  const id='TWK'+String(Math.floor(10000+Math.random()*90000));
+  const order={id,qty:cart.qty,...calc(cart.qty),gift:!!cart.gift,pm,d:{...details},at:Date.now()};
+  const orders=store.get('twaka_orders',[]);orders.unshift(order);store.set('twaka_orders',orders.slice(0,20));
+  cart={qty:0,gift:false};saveCart();
+  $('#processing').classList.remove('show');
+  history.replaceState(null,'','#order-'+id);route();
+ },1600);
+});
+
+/* ---------- order + tracking ---------- */
+const DAY=864e5, fd=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short'});
+function timeline(o){
+ const age=(Date.now()-o.at)/DAY, stage=age<3?2:age<5?3:4;
+ const steps=[['Order confirmed','Paid '+fd(o.at)+' by '+o.pm],['Being made & packed by hand','Small batch, packed fresh'],['Dispatched','Between '+fd(o.at+3*DAY)+' and '+fd(o.at+5*DAY)+'. Tracking link by SMS.'],['Delivered','Usually 3–7 days after dispatch']];
+ return steps.map((s,i)=>'<li class="'+(i<stage-1||stage===4&&i===3?'done':i===stage-1?'now':'')+'"><i></i><b>'+s[0]+'</b><span>'+s[1]+'</span></li>').join('');
+}
+function orderSummary(o){return '<h3>Your order</h3><div class="mini-item"><img src="assets/pouch.jpg" alt=""><span><b>Plumberry Titaura</b><span>'+packsTxt(o.qty)+(o.gift?' · 🎁 gift':'')+'</span></span><span class="p">'+fmt(o.sub)+'</span></div><div class="sumline"><span>Shipping</span><span>'+(o.ship?fmt(o.ship):'<span class="free">FREE</span>')+'</span></div><div class="sumline tot"><span>Paid</span><span>'+fmt(o.tot)+'</span></div>';}
+function fillOrder(id){
+ const o=store.get('twaka_orders',[]).find(x=>x.id===id);
+ if(!o){history.replaceState(null,'','#track');return route();}
+ $('#oId').textContent='#'+o.id;$('#oTl').innerHTML=timeline(o);$('#oSummary').innerHTML=orderSummary(o);$('#oAddr').innerHTML=addrHTML(o.d,o.gift);
+}
+const tr=$('#trForm');
+tr.phone.addEventListener('input',e=>e.target.value=e.target.value.replace(/\D/g,''));
+tr.addEventListener('input',e=>{const f=e.target.closest('.field');if(f)f.classList.remove('err');});
+function fillTrack(){const last=store.get('twaka_orders',[])[0];if(last&&!tr.oid.value){tr.oid.value=last.id;tr.phone.value=last.d.phone;}$('#trErr').hidden=true;$('#trResult').innerHTML='';}
+tr.addEventListener('submit',e=>{
+ e.preventDefault();
+ const id=tr.oid.value.trim().toUpperCase().replace(/^#/,''), ph=tr.phone.value.trim();
+ tr.querySelector('[data-f=oid]').classList.toggle('err',!id);tr.querySelector('[data-f=phone]').classList.toggle('err',!/^\d{10}$/.test(ph));
+ if(!id||!/^\d{10}$/.test(ph))return;
+ const o=store.get('twaka_orders',[]).find(x=>x.id===id&&x.d.phone===ph);
+ $('#trErr').hidden=!!o;
+ $('#trResult').innerHTML=o?'<div class="card"><h3>Order #'+o.id+'</h3><ul class="tl">'+timeline(o)+'</ul></div><div class="card">'+orderSummary(o)+'</div>':'';
+ if(o)$('#trResult').scrollIntoView({behavior:'smooth',block:'start'});
+});
+
+/* our story: know more */
+$('#storyBtn').addEventListener('click',e=>{const b=e.currentTarget,open=b.getAttribute('aria-expanded')!=='true';$('#storyMore').hidden=!open;b.setAttribute('aria-expanded',open);b.firstChild.textContent=open?'Show less ':'Know more ';});
+
+/* contact placeholders until the brand shares them */
+$('#waBtn').addEventListener('click',()=>toast('WhatsApp number to be added by Twaka Co'));
+$('#mailBtn').addEventListener('click',()=>toast('Email to be added by Twaka Co'));
+
+/* gift envelope: letter rises when it comes into view */
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){$('#gift').classList.add('open');o.disconnect();}},{threshold:.35}).observe($('#gift'));
+
+/* ---------- sticky bar ---------- */
+const sticky=$('#sticky');
+new IntersectionObserver(([e])=>{sticky.classList.toggle('show',!e.isIntersecting&&e.boundingClientRect.top<0)}).observe($('#addBtn'));
+
+/* ---------- ingredient gallery ---------- */
+const gal=$('#gallery'),slides=[...gal.children],dots=$('#dots');
+slides.forEach(()=>dots.appendChild(document.createElement('i')));
+function syncDots(){const w=slides[0].offsetWidth+10;const i=Math.min(slides.length-1,Math.round(gal.scrollLeft/w));[...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));$('#slideCount').textContent=(i+1)+' / '+slides.length;}
+gal.addEventListener('scroll',syncDots,{passive:true});syncDots();
+
+update();renderCart();route();
+</script>
+</body>
+</html>
